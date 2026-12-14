@@ -1,0 +1,4 @@
+---
+# Services that must be running and enabled at boot.
+# Add entries such as "nginx" or "ssh" for the servers you manage.
+services_enabled: []

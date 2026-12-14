@@ -1,0 +1,29 @@
+name: Ansible Lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install ansible-core ansible-lint
+
+      - name: Ansible syntax check
+        run: ansible-playbook --syntax-check site.yml
+
+      - name: Ansible Lint
+        run: ansible-lint
+
+      - name: ShellCheck
+        run: shellcheck roles/health_check/files/health_check.sh

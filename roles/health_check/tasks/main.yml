@@ -1,0 +1,19 @@
+---
+- name: Install the health check script
+  ansible.builtin.copy:
+    src: health_check.sh
+    dest: /usr/local/bin/health_check.sh
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Schedule the health check hourly and log the result
+  ansible.builtin.cron:
+    name: ansible-health-check
+    minute: "{{ health_check_cron_minute }}"
+    user: root
+    job: >-
+      /usr/local/bin/health_check.sh
+      {{ health_check_disk_warn_percent }}
+      {{ health_check_mem_warn_percent }}
+      >> /var/log/health_check.log 2>&1

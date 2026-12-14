@@ -1,0 +1,5 @@
+---
+health_check_disk_warn_percent: 80
+health_check_mem_warn_percent: 90
+# Minute of every hour to run the check.
+health_check_cron_minute: "0"

@@ -1,0 +1,12 @@
+---
+# Baseline packages installed on every server.
+common_packages:
+  - curl
+  - git
+  - htop
+  - rsync
+  - vim
+  - chrony
+
+# Message of the day shown at login.
+common_motd: "Managed by Ansible. Manual changes may be overwritten."

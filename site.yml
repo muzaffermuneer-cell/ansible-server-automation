@@ -1,0 +1,8 @@
+---
+- name: Standardize Linux server configuration
+  hosts: linux_servers
+  become: true
+  roles:
+    - role: common
+    - role: services
+    - role: health_check

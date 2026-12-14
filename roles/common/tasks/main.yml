@@ -1,0 +1,22 @@
+---
+- name: Load OS-family specific variables
+  ansible.builtin.include_vars: "{{ ansible_facts['os_family'] }}.yml"
+
+- name: Install baseline packages
+  ansible.builtin.package:
+    name: "{{ common_packages }}"
+    state: present
+
+- name: Enable and start time synchronization
+  ansible.builtin.service:
+    name: "{{ common_chrony_service }}"
+    state: started
+    enabled: true
+
+- name: Set the login message of the day
+  ansible.builtin.copy:
+    content: "{{ common_motd }}\n"
+    dest: /etc/motd
+    owner: root
+    group: root
+    mode: "0644"
